@@ -14,3 +14,6 @@ Live retrieval is disabled by default. Set `APPROVED_CATEGORY_URLS` in the root 
 
 ## Repeat collection status
 Run `docker compose -f compose.monitor.yaml exec -T web python manage.py collect_categories` for active saved sources. The deal page shows the last repeat scan time, success/empty/failure and product count. Empty scans may indicate changed selectors, not absence of deals. Scheduling remains opt-in and must respect retailer limits.
+
+## Opt-in scheduled collection
+After verifying permission and permitted frequency for every saved source, set COLLECTION_INTERVAL_SECONDS in .env (minimum 3600; increase as needed). Start the web service first and wait for migrations, then run `docker compose -f compose.monitor.yaml --profile collector up -d --build collector`. Inspect logs with `docker compose -f compose.monitor.yaml logs -f collector`. Stop with `docker compose -f compose.monitor.yaml stop collector`. The worker scans immediately and waits the configured interval after completion. PostgreSQL advisory locking prevents overlapping scheduled workers, not manually triggered imports or commands; avoid running those concurrently. No approved URLs means no authorized live retrieval. Do not enable the profile until retailer permission and frequency are verified.
