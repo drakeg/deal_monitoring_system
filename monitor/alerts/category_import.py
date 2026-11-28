@@ -1,5 +1,6 @@
 """Import an operator-authorized category HTML export without network access."""
 from django import forms
+from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.shortcuts import get_object_or_404, render
@@ -10,7 +11,23 @@ from .models import Campaign, Deal
 from .deals import DealForm
 from .live_fetch import fetch_category
 
+SELECTOR_FIELDS = ("item_selector", "title_selector", "price_selector", "reference_selector", "url_selector")
+
+def source_presets():
+    # Deployment-controlled mappings, never user-supplied executable code.
+    return getattr(settings, "CATEGORY_SOURCE_PRESETS", {})
+
 class CategoryImportForm(forms.Form):
+    preset = forms.ChoiceField(required=False, label="Retailer source preset")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["preset"].choices = [("", "Custom selectors")] + [
+            (key, value["label"]) for key, value in source_presets().items()
+        ]
+        for field in SELECTOR_FIELDS:
+            self.fields[field].required = False
+
     listing_url = forms.URLField(max_length=2000, assume_scheme="https")
     html = forms.CharField(widget=forms.Textarea, max_length=500000, required=False)
     live = forms.BooleanField(required=False, label="Fetch operator-approved live category URL")
@@ -23,6 +40,15 @@ class CategoryImportForm(forms.Form):
 
     def clean(self):
         data = super().clean()
+        preset = source_presets().get(data.get("preset"))
+        if preset:
+            if data.get("listing_url") != preset["listing_url"]:
+                self.add_error("listing_url", "Use the exact listing URL configured for this preset.")
+            for field in SELECTOR_FIELDS:
+                data[field] = preset[field]
+        for field in SELECTOR_FIELDS:
+            if not data.get(field):
+                self.add_error(field, "Required when no preset supplies this selector.")
         if bool(data.get('html')) == bool(data.get('live')):
             raise forms.ValidationError('Choose either an HTML export or live collection.')
         return data
@@ -77,4 +103,4 @@ def category_import(request, pk):
                     campaign.category_source = {key: data[key] for key in ('listing_url', 'item_selector', 'title_selector', 'price_selector', 'reference_selector', 'url_selector')}
                     campaign.save(update_fields=['category_source'])
             count = len(rows)
-    return render(request, "category_import.html", {"campaign": campaign, "form": form, "count": count})
+    return render(request, "category_import.html", {"campaign": campaign, "form": form, "count": count, "presets": source_presets()})

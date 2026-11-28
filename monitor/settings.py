@@ -29,3 +29,7 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 
 WSGI_APPLICATION = 'wsgi.application'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# Optional operator-managed presets; no unverified retailer selectors shipped.
+import json
+CATEGORY_SOURCE_PRESETS = json.loads(os.environ.get("CATEGORY_SOURCE_PRESETS") or "{}")
