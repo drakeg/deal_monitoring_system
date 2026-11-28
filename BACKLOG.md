@@ -22,3 +22,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - Repeat collection status and counts added; next: opt-in scheduler with overlap protection and source removal.
 
 - Opt-in Compose collector profile and periodic worker submitted; next: per-source rate limits, manual scan overlap protection, source removal, retailer presets and live verification.
+
+- Shared category collection lock: manual imports and one-shot commands now use the same PostgreSQL advisory lock as scheduled collection. CI verification pending; next: source removal and per-source rate limits.
