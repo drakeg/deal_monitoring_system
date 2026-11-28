@@ -18,3 +18,5 @@ Each sprint requires tests and local Compose smoke checks. Preserve database vol
 
 ### Repeat category collection
 Successful authorized live imports save the campaign URL and selectors. Run `python manage.py collect_categories` from the monitor application environment to collect active campaigns once. The exact URL allowlist is checked again on every fetch. Run only one instance at a time, at a frequency permitted by the retailer. Automatic scheduling, source removal controls and live retailer validation remain pending.
+
+- Shared category collection lock: manual imports and one-shot commands now use the same PostgreSQL advisory lock as scheduled collection. CI verification pending; next: source removal and per-source rate limits.
