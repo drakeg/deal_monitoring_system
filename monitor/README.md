@@ -17,3 +17,6 @@ Run `docker compose -f compose.monitor.yaml exec -T web python manage.py collect
 
 ## Opt-in scheduled collection
 After verifying permission and permitted frequency for every saved source, set COLLECTION_INTERVAL_SECONDS in .env (minimum 3600; increase as needed). Start the web service first and wait for migrations, then run `docker compose -f compose.monitor.yaml --profile collector up -d --build collector`. Inspect logs with `docker compose -f compose.monitor.yaml logs -f collector`. Stop with `docker compose -f compose.monitor.yaml stop collector`. The worker scans immediately and waits the configured interval after completion. PostgreSQL advisory locking prevents overlapping scheduled workers, not manually triggered imports or commands; avoid running those concurrently. No approved URLs means no authorized live retrieval. Do not enable the profile until retailer permission and frequency are verified.
+
+## Retailer source presets
+Set CATEGORY_SOURCE_PRESETS to a JSON object keyed by preset ID, each containing label, listing_url, item_selector, title_selector, price_selector, reference_selector and url_selector. Only configure verified selectors for authorized sources. Choose the preset and its exact URL on the import page; the five selectors can be omitted. The live URL allowlist still applies. No retailer presets are bundled until verified.
