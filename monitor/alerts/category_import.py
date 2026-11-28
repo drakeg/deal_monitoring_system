@@ -10,6 +10,7 @@ from scrapling import Selector
 from .models import Campaign, Deal
 from .deals import DealForm
 from .live_fetch import fetch_category
+from .collection_lock import collection_lock
 
 SELECTOR_FIELDS = ("item_selector", "title_selector", "price_selector", "reference_selector", "url_selector")
 
@@ -88,19 +89,23 @@ def category_import(request, pk):
     form = CategoryImportForm(request.POST if request.method == "POST" else None, initial=campaign.category_source)
     count = None
     if request.method == "POST" and form.is_valid():
-        try:
-            data = dict(form.cleaned_data)
-            if data['live']:
-                data['html'] = fetch_category(data['listing_url'])
-            rows = list(candidates(data))
-        except Exception:
-            form.add_error(None, "Unable to retrieve or parse category HTML. Check approval, availability and selectors.")
-        else:
-            with transaction.atomic():
-                for row in rows:
-                    Deal.objects.update_or_create(campaign=campaign, url=row["url"], defaults={**row, "observed_at": timezone.now()})
-                if data['live']:
-                    campaign.category_source = {key: data[key] for key in ('listing_url', 'item_selector', 'title_selector', 'price_selector', 'reference_selector', 'url_selector')}
-                    campaign.save(update_fields=['category_source'])
-            count = len(rows)
+        with collection_lock() as acquired:
+            if not acquired:
+                form.add_error(None, "Another category collection is active. Try again later.")
+            else:
+                try:
+                    data = dict(form.cleaned_data)
+                    if data['live']:
+                        data['html'] = fetch_category(data['listing_url'])
+                    rows = list(candidates(data))
+                except Exception:
+                    form.add_error(None, "Unable to retrieve or parse category HTML. Check approval, availability and selectors.")
+                else:
+                    with transaction.atomic():
+                        for row in rows:
+                            Deal.objects.update_or_create(campaign=campaign, url=row["url"], defaults={**row, "observed_at": timezone.now()})
+                        if data['live']:
+                            campaign.category_source = {key: data[key] for key in ('listing_url', 'item_selector', 'title_selector', 'price_selector', 'reference_selector', 'url_selector')}
+                            campaign.save(update_fields=['category_source'])
+                    count = len(rows)
     return render(request, "category_import.html", {"campaign": campaign, "form": form, "count": count, "presets": source_presets()})
