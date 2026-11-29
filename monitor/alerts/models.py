@@ -40,3 +40,13 @@ class Deal(models.Model):
     @property
     def discount(self):
         return (self.reference_price - self.price) * 100 / self.reference_price
+
+class PriceObservation(models.Model):
+    deal = models.ForeignKey(Deal, on_delete=models.CASCADE, related_name="observations")
+    price = models.DecimalField(max_digits=12, decimal_places=2)
+    reference_price = models.DecimalField(max_digits=12, decimal_places=2)
+    observed_at = models.DateTimeField()
+    source = models.CharField(max_length=20)
+
+    class Meta:
+        ordering = ["-observed_at", "-pk"]
