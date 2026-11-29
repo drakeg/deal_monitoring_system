@@ -24,3 +24,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - Opt-in Compose collector profile and periodic worker submitted; next: per-source rate limits, manual scan overlap protection, source removal, retailer presets and live verification.
 
 - Shared category collection lock: manual imports and one-shot commands now use the same PostgreSQL advisory lock as scheduled collection. CI verification pending; next: source removal and per-source rate limits.
+
+- Saved live sources can be removed by the campaign owner from the category import page. Removal shares the collection lock, preserves existing deals, and stops repeat collection until a new source is saved. Next: per-source rate limits and authorized live verification.

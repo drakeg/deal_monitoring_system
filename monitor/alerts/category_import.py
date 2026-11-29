@@ -3,7 +3,7 @@ from django import forms
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from urllib.parse import urljoin, urlsplit
 from scrapling import Selector
@@ -86,6 +86,15 @@ def candidates(data):
 @login_required
 def category_import(request, pk):
     campaign = get_object_or_404(Campaign, pk=pk, owner=request.user)
+    if request.method == "POST" and request.POST.get("action") == "remove_source":
+        with collection_lock() as acquired:
+            if not acquired:
+                return render(request, "category_import.html", {
+                    "campaign": campaign, "form": CategoryImportForm(initial=campaign.category_source),
+                    "presets": source_presets(), "source_busy": True,
+                }, status=409)
+            Campaign.objects.filter(pk=campaign.pk, owner=request.user).update(category_source={})
+        return redirect("deals", campaign.pk)
     form = CategoryImportForm(request.POST if request.method == "POST" else None, initial=campaign.category_source)
     count = None
     if request.method == "POST" and form.is_valid():

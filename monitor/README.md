@@ -22,3 +22,5 @@ After verifying permission and permitted frequency for every saved source, set C
 Set CATEGORY_SOURCE_PRESETS to a JSON object keyed by preset ID, each containing label, listing_url, item_selector, title_selector, price_selector, reference_selector and url_selector. Only configure verified selectors for authorized sources. Choose the preset and its exact URL on the import page; the five selectors can be omitted. The live URL allowlist still applies. No retailer presets are bundled until verified.
 
 - Shared category collection lock: manual imports and one-shot commands now use the same PostgreSQL advisory lock as scheduled collection. CI verification pending; next: source removal and per-source rate limits.
+
+- Saved live sources can be removed by the campaign owner from the category import page. Removal shares the collection lock, preserves existing deals, and stops repeat collection until a new source is saved. Next: per-source rate limits and authorized live verification.
