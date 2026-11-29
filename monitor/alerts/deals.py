@@ -5,6 +5,7 @@ from django.shortcuts import get_object_or_404, render, redirect
 from django.db import transaction
 from django.utils import timezone
 from .models import Campaign, Deal
+from .observations import record_deal
 
 class DealForm(forms.ModelForm):
     class Meta:
@@ -26,7 +27,7 @@ def deals(request, pk):
     if request.method == "POST" and form.is_valid():
         data = form.cleaned_data
         with transaction.atomic():
-            Deal.objects.update_or_create(campaign=campaign, url=data["url"], defaults={**data, "observed_at": timezone.now()})
+            record_deal(campaign, data, "manual")
         return redirect("deals", pk=pk)
     results = list(campaign.deal_set.all())
     results = sorted((deal for deal in results if deal.discount >= campaign.minimum_discount), key=lambda deal: deal.discount, reverse=True)
