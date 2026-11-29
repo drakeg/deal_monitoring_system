@@ -7,7 +7,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from urllib.parse import urljoin, urlsplit
 from scrapling import Selector
-from .models import Campaign, Deal
+from .models import Campaign
+from .observations import record_deal
 from .deals import DealForm
 from .live_fetch import fetch_category
 from .collection_lock import collection_lock
@@ -112,7 +113,7 @@ def category_import(request, pk):
                 else:
                     with transaction.atomic():
                         for row in rows:
-                            Deal.objects.update_or_create(campaign=campaign, url=row["url"], defaults={**row, "observed_at": timezone.now()})
+                            record_deal(campaign, row, "live" if data["live"] else "html_export")
                         if data['live']:
                             campaign.category_source = {key: data[key] for key in ('listing_url', 'item_selector', 'title_selector', 'price_selector', 'reference_selector', 'url_selector')}
                             campaign.save(update_fields=['category_source'])
