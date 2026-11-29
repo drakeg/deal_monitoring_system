@@ -1,7 +1,8 @@
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
-from alerts.models import Campaign, Deal
+from alerts.models import Campaign
+from alerts.observations import record_deal
 from alerts.category_import import candidates
 from alerts.live_fetch import fetch_category
 from alerts.collection_lock import collection_lock
@@ -28,7 +29,7 @@ class Command(BaseCommand):
                 rows = list(candidates(data))
                 with transaction.atomic():
                     for row in rows:
-                        Deal.objects.update_or_create(campaign=campaign, url=row["url"], defaults={**row, "observed_at": timezone.now()})
+                        record_deal(campaign, row, "live")
                     Campaign.objects.filter(pk=campaign.pk).update(last_scan_at=timezone.now(), last_scan_status="success" if rows else "empty", last_scan_count=len(rows))
                 self.stdout.write(f"Campaign {campaign.pk}: {len(rows)} observations")
             except Exception:
