@@ -14,3 +14,6 @@ urlpatterns += [path("campaigns/<int:pk>/scan/", scan, name="scan")]
 
 from alerts.category_import import category_import
 urlpatterns += [path("campaigns/<int:pk>/import/", category_import, name="category_import")]
+
+from alerts.history import history
+urlpatterns += [path("deals/<int:pk>/history/", history, name="deal_history")]

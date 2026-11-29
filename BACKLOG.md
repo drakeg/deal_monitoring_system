@@ -28,3 +28,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - Saved live sources can be removed by the campaign owner from the category import page. Removal shares the collection lock, preserves existing deals, and stops repeat collection until a new source is saved. Next: per-source rate limits and authorized live verification.
 
 - Price observation history with manual/export/live provenance submitted. Next: history display, retention, per-source rate limits and verified retailer adapters. Existing deal snapshots are not retroactively classified.
+
+- Owner-only history page and observed-low comparison submitted; manual/export observations excluded from live baseline. Next: chart, source-specific comparison, retention and notifications.
