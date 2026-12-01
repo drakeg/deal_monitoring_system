@@ -12,6 +12,7 @@ from .observations import record_deal
 from .deals import DealForm
 from .live_fetch import fetch_category
 from .collection_lock import collection_lock
+from .source_cooldown import reserve_request, SourceCoolingDown
 
 SELECTOR_FIELDS = ("item_selector", "title_selector", "price_selector", "reference_selector", "url_selector")
 
@@ -106,8 +107,11 @@ def category_import(request, pk):
                 try:
                     data = dict(form.cleaned_data)
                     if data['live']:
+                        reserve_request(data['listing_url'])
                         data['html'] = fetch_category(data['listing_url'])
                     rows = list(candidates(data))
+                except SourceCoolingDown as exc:
+                    form.add_error(None, str(exc))
                 except Exception:
                     form.add_error(None, "Unable to retrieve or parse category HTML. Check approval, availability and selectors.")
                 else:
