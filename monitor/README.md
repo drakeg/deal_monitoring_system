@@ -27,3 +27,5 @@ Set CATEGORY_SOURCE_PRESETS to a JSON object keyed by preset ID, each containing
 
 ## Retailer request spacing
 Live attempts share a persistent one-hour minimum cooldown per hostname across manual and scheduled collection, including failed attempts. Set CATEGORY_COOLDOWN_SECONDS in both service environments to a larger value when required by retailer policy. Campaigns sharing a hostname may be skipped until the cooldown expires; fair scheduling is a follow-up. Offline imports are unaffected.
+
+Scheduled collection prioritizes never-scanned campaigns, then oldest scan attempts, so campaigns sharing a hostname take turns across cooldown windows. Set CATEGORY_COOLDOWN_SECONDS in the root .env; Compose passes it to both web and collector. Recreate both services after changing it.
