@@ -24,3 +24,17 @@ class CollectionTests(TestCase):
         self.assertEqual(fetch.call_count, 2)
         self.assertEqual(Deal.objects.count(), 1)
         self.assertEqual(Deal.objects.get().campaign, active)
+
+    @patch.dict("os.environ", {"CATEGORY_COOLDOWN_SECONDS": "3600"})
+    def test_shared_host_campaigns_take_turns(self):
+        today = timezone.localdate()
+        owner = get_user_model().objects.create_user(username="fair-collector")
+        fields = dict(owner=owner, name="Holiday", retailer="Example", category="Tools", event="Sale", starts_on=today, ends_on=today)
+        urls = ["https://example.com/tools", "https://example.com/camping"]
+        for url in urls:
+            Campaign.objects.create(**fields, category_source={"listing_url": url})
+        with patch("alerts.management.commands.collect_categories.fetch_category", return_value="<html></html>") as fetch, patch("alerts.management.commands.collect_categories.candidates", return_value=[]):
+            for _ in range(3):
+                call_command("collect_categories")
+                CategoryRequest.objects.update(attempted_at=timezone.now()-timedelta(hours=2))
+        self.assertEqual([call.args[0] for call in fetch.call_args_list], [urls[0], urls[1], urls[0]])
