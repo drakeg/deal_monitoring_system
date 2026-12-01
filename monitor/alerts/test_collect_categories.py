@@ -4,7 +4,7 @@ from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from django.test import TestCase
 from django.utils import timezone
-from alerts.models import Campaign, Deal
+from alerts.models import Campaign, Deal, CategoryRequest
 
 class CollectionTests(TestCase):
     def test_active_saved_source_only_and_deduplication(self):
@@ -17,6 +17,9 @@ class CollectionTests(TestCase):
         row = dict(title="Tool", url="https://example.com/tool", price="10.00", reference_price="20.00")
         with patch("alerts.management.commands.collect_categories.fetch_category", return_value="<html></html>") as fetch, patch("alerts.management.commands.collect_categories.candidates", return_value=[row]):
             call_command("collect_categories")
+            call_command("collect_categories")
+            self.assertEqual(fetch.call_count, 1)
+            CategoryRequest.objects.update(attempted_at=timezone.now()-timedelta(days=1))
             call_command("collect_categories")
         self.assertEqual(fetch.call_count, 2)
         self.assertEqual(Deal.objects.count(), 1)

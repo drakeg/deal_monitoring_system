@@ -50,3 +50,7 @@ class PriceObservation(models.Model):
 
     class Meta:
         ordering = ["-observed_at", "-pk"]
+
+class CategoryRequest(models.Model):
+    source_key = models.CharField(max_length=64, primary_key=True)
+    attempted_at = models.DateTimeField()

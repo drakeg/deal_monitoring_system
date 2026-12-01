@@ -5,7 +5,7 @@ from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import TestCase
 from django.utils import timezone
-from .models import Campaign
+from .models import Campaign, CategoryRequest
 
 class ScanStatusTests(TestCase):
     def test_success_failure_and_paused(self):
@@ -17,6 +17,7 @@ class ScanStatusTests(TestCase):
         campaign.refresh_from_db()
         self.assertEqual(campaign.last_scan_status, "empty")
         self.assertIsNotNone(campaign.last_scan_at)
+        CategoryRequest.objects.update(attempted_at=timezone.now()-timedelta(days=1))
         with patch("alerts.management.commands.collect_categories.fetch_category", side_effect=ValueError("blocked")):
             with self.assertRaises(CommandError):
                 call_command("collect_categories")
