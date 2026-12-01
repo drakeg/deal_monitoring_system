@@ -26,3 +26,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - Repeat collection, scheduling and source controls implemented; price observation persistence submitted for CI. Live retailer validation remains outstanding.
 
 - Retailer request spacing: persistent host-wide cooldown with regression coverage submitted; live retailer validation remains pending.
+
+- Shared-host fairness: oldest attempted campaign first, including never-scanned campaigns; cooldown unchanged. Regression coverage submitted for CI.
