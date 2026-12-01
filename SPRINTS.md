@@ -28,3 +28,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - Retailer request spacing: persistent host-wide cooldown with regression coverage submitted; live retailer validation remains pending.
 
 - Shared-host fairness: oldest attempted campaign first, including never-scanned campaigns; cooldown unchanged. Regression coverage submitted for CI.
+
+- Authorization preflight rejects unapproved category URLs before consuming the shared host cooldown; actual network attempts still reserve a slot. Live retailer validation remains outstanding.
