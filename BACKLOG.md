@@ -38,3 +38,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - Authorization preflight rejects unapproved category URLs before consuming the shared host cooldown; actual network attempts still reserve a slot. Live retailer validation remains outstanding.
 
 - Harden malformed category URL handling with regression coverage; CI and authorized live retailer verification remain pending.
+
+- Reject unsupported retailer response character encodings as collection errors; regression coverage submitted for CI. Live authorization verification remains pending.
