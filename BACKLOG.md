@@ -30,3 +30,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - Price observation history with manual/export/live provenance submitted. Next: history display, retention, per-source rate limits and verified retailer adapters. Existing deal snapshots are not retroactively classified.
 
 - Owner-only history page and observed-low comparison submitted; manual/export observations excluded from live baseline. Next: chart, source-specific comparison, retention and notifications.
+
+- Persistent host-wide request cooldown submitted for CI; shared across manual and scheduled collection, including failed attempts. Next: verify retailer permissions and selectors; improve fairness across campaigns sharing a host.
