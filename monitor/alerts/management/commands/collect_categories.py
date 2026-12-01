@@ -6,6 +6,7 @@ from alerts.observations import record_deal
 from alerts.category_import import candidates
 from alerts.live_fetch import fetch_category
 from alerts.collection_lock import collection_lock
+from alerts.source_cooldown import reserve_request, SourceCoolingDown
 
 class Command(BaseCommand):
     help = "Collect saved, authorized category sources for active campaigns once."
@@ -25,6 +26,7 @@ class Command(BaseCommand):
                 continue
             try:
                 data = dict(campaign.category_source)
+                reserve_request(data["listing_url"])
                 data["html"] = fetch_category(data["listing_url"])
                 rows = list(candidates(data))
                 with transaction.atomic():
@@ -32,6 +34,8 @@ class Command(BaseCommand):
                         record_deal(campaign, row, "live")
                     Campaign.objects.filter(pk=campaign.pk).update(last_scan_at=timezone.now(), last_scan_status="success" if rows else "empty", last_scan_count=len(rows))
                 self.stdout.write(f"Campaign {campaign.pk}: {len(rows)} observations")
+            except SourceCoolingDown:
+                self.stdout.write(f"Campaign {campaign.pk}: retailer cooldown; skipping")
             except Exception:
                 Campaign.objects.filter(pk=campaign.pk).update(last_scan_at=timezone.now(), last_scan_status="failed", last_scan_count=0)
                 failed += 1
