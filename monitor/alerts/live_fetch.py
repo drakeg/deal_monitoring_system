@@ -43,6 +43,13 @@ def fetch_category(url):
         data = response.read(MAX_BYTES + 1)
         if len(data) > MAX_BYTES:
             raise CollectionError("Category response exceeds size limit.")
-        return data.decode(response.headers.get_content_charset() or "utf-8", errors="replace")
+        return decode_category(data, response.headers.get_content_charset())
     finally:
         conn.close()
+
+
+def decode_category(data, charset):
+    try:
+        return data.decode(charset or "utf-8", errors="replace")
+    except (LookupError, UnicodeError) as exc:
+        raise CollectionError("Unsupported category character encoding.") from exc
