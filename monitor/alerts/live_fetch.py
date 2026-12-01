@@ -14,9 +14,13 @@ class CollectionError(ValueError):
 def approved_category(url):
     # Exact URLs are provisioned by the deployment operator, not web users.
     approved = os.environ.get("APPROVED_CATEGORY_URLS", "").split()
-    p = urlsplit(url)
+    try:
+        p = urlsplit(url)
+        port = p.port
+    except ValueError as exc:
+        raise CollectionError("Category URL is not approved.") from exc
     if (url not in approved or p.scheme != "https" or not p.hostname
-            or p.username or p.password or p.fragment or p.port not in (None, 443)):
+            or p.username or p.password or p.fragment or port not in (None, 443)):
         raise CollectionError("Category URL is not approved.")
     return p
 
