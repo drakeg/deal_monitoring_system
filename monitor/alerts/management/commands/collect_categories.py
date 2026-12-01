@@ -5,7 +5,7 @@ from django.utils import timezone
 from alerts.models import Campaign
 from alerts.observations import record_deal
 from alerts.category_import import candidates
-from alerts.live_fetch import fetch_category
+from alerts.live_fetch import fetch_category, approved_category
 from alerts.collection_lock import collection_lock
 from alerts.source_cooldown import reserve_request, SourceCoolingDown
 
@@ -27,6 +27,7 @@ class Command(BaseCommand):
                 continue
             try:
                 data = dict(campaign.category_source)
+                approved_category(data["listing_url"])
                 reserve_request(data["listing_url"])
                 data["html"] = fetch_category(data["listing_url"])
                 rows = list(candidates(data))
