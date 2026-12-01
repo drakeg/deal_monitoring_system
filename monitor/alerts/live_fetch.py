@@ -11,13 +11,17 @@ MAX_BYTES = 500_000
 class CollectionError(ValueError):
     pass
 
-def fetch_category(url):
+def approved_category(url):
     # Exact URLs are provisioned by the deployment operator, not web users.
     approved = os.environ.get("APPROVED_CATEGORY_URLS", "").split()
     p = urlsplit(url)
     if (url not in approved or p.scheme != "https" or not p.hostname
             or p.username or p.password or p.fragment or p.port not in (None, 443)):
         raise CollectionError("Category URL is not approved.")
+    return p
+
+def fetch_category(url):
+    p = approved_category(url)
     addresses = socket.getaddrinfo(p.hostname, 443, type=socket.SOCK_STREAM)
     if not addresses or any(not ipaddress.ip_address(a[4][0]).is_global for a in addresses):
         raise CollectionError("Category must resolve exclusively to public addresses.")
