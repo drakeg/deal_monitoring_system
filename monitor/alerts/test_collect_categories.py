@@ -6,6 +6,7 @@ from django.test import TestCase
 from django.utils import timezone
 from alerts.models import Campaign, Deal, CategoryRequest
 
+@patch.dict("os.environ", {"APPROVED_CATEGORY_URLS": "https://example.com/category https://example.com/tools https://example.com/camping"})
 class CollectionTests(TestCase):
     def test_active_saved_source_only_and_deduplication(self):
         today = timezone.localdate()
