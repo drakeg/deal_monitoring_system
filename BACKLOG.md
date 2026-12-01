@@ -36,3 +36,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - PR #75 merged and all three required main workflows passed. Fair scheduling by oldest scan attempt and shared Compose cooldown configuration submitted; next: authorized live source verification.
 
 - Authorization preflight rejects unapproved category URLs before consuming the shared host cooldown; actual network attempts still reserve a slot. Live retailer validation remains outstanding.
+
+- Harden malformed category URL handling with regression coverage; CI and authorized live retailer verification remain pending.
