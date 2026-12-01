@@ -7,6 +7,7 @@ from django.test import TestCase
 from django.utils import timezone
 from .models import Campaign, CategoryRequest
 
+@patch.dict("os.environ", {"APPROVED_CATEGORY_URLS": "https://example.com/sale"})
 class ScanStatusTests(TestCase):
     def test_success_failure_and_paused(self):
         today = timezone.localdate()

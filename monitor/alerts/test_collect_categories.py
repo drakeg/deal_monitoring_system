@@ -6,6 +6,7 @@ from django.test import TestCase
 from django.utils import timezone
 from alerts.models import Campaign, Deal, CategoryRequest
 
+@patch.dict("os.environ", {"APPROVED_CATEGORY_URLS": "https://example.com/category https://example.com/tools https://example.com/camping"})
 class CollectionTests(TestCase):
     def test_active_saved_source_only_and_deduplication(self):
         today = timezone.localdate()
@@ -38,3 +39,16 @@ class CollectionTests(TestCase):
                 call_command("collect_categories")
                 CategoryRequest.objects.update(attempted_at=timezone.now()-timedelta(hours=2))
         self.assertEqual([call.args[0] for call in fetch.call_args_list], [urls[0], urls[1], urls[0]])
+
+    def test_revoked_source_does_not_consume_approved_host_slot(self):
+        today = timezone.localdate()
+        owner = get_user_model().objects.create_user(username="revoked-collector")
+        fields = dict(owner=owner, name="Sale", retailer="Example", category="Tools", event="Sale", starts_on=today, ends_on=today)
+        Campaign.objects.create(**fields, category_source={"listing_url": "https://example.com/revoked"})
+        Campaign.objects.create(**fields, category_source={"listing_url": "https://example.com/category"})
+        from django.core.management.base import CommandError
+        with patch("alerts.management.commands.collect_categories.fetch_category", return_value="<html></html>") as fetch, patch("alerts.management.commands.collect_categories.candidates", return_value=[]):
+            with self.assertRaises(CommandError):
+                call_command("collect_categories")
+        fetch.assert_called_once_with("https://example.com/category")
+        self.assertEqual(CategoryRequest.objects.count(), 1)
