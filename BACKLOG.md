@@ -32,3 +32,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - Owner-only history page and observed-low comparison submitted; manual/export observations excluded from live baseline. Next: chart, source-specific comparison, retention and notifications.
 
 - Persistent host-wide request cooldown submitted for CI; shared across manual and scheduled collection, including failed attempts. Next: verify retailer permissions and selectors; improve fairness across campaigns sharing a host.
+
+- PR #75 merged and all three required main workflows passed. Fair scheduling by oldest scan attempt and shared Compose cooldown configuration submitted; next: authorized live source verification.

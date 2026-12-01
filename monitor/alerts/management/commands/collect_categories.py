@@ -1,5 +1,6 @@
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
+from django.db.models import F
 from django.utils import timezone
 from alerts.models import Campaign
 from alerts.observations import record_deal
@@ -21,7 +22,7 @@ class Command(BaseCommand):
     def collect(self):
         today = timezone.localdate()
         failed = 0
-        for campaign in Campaign.objects.filter(enabled=True, starts_on__lte=today, ends_on__gte=today).order_by("pk").iterator():
+        for campaign in Campaign.objects.filter(enabled=True, starts_on__lte=today, ends_on__gte=today).order_by(F("last_scan_at").asc(nulls_first=True), "pk").iterator():
             if not campaign.category_source:
                 continue
             try:
