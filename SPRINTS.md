@@ -30,3 +30,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - Shared-host fairness: oldest attempted campaign first, including never-scanned campaigns; cooldown unchanged. Regression coverage submitted for CI.
 
 - Authorization preflight rejects unapproved category URLs before consuming the shared host cooldown; actual network attempts still reserve a slot. Live retailer validation remains outstanding.
+
+- Harden malformed category URL handling with regression coverage; CI and authorized live retailer verification remain pending.
