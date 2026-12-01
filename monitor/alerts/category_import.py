@@ -10,7 +10,7 @@ from scrapling import Selector
 from .models import Campaign
 from .observations import record_deal
 from .deals import DealForm
-from .live_fetch import fetch_category
+from .live_fetch import fetch_category, approved_category
 from .collection_lock import collection_lock
 from .source_cooldown import reserve_request, SourceCoolingDown
 
@@ -107,6 +107,7 @@ def category_import(request, pk):
                 try:
                     data = dict(form.cleaned_data)
                     if data['live']:
+                        approved_category(data['listing_url'])
                         reserve_request(data['listing_url'])
                         data['html'] = fetch_category(data['listing_url'])
                     rows = list(candidates(data))
