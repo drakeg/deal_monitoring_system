@@ -34,3 +34,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - Harden malformed category URL handling with regression coverage; CI and authorized live retailer verification remain pending.
 
 - Reject unsupported retailer response character encodings as collection errors; regression coverage submitted for CI. Live authorization verification remains pending.
+
+- Normalize DNS and HTTPS transport failures to collection errors, with mocked regression coverage; CI and authorized live verification pending.

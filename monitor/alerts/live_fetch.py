@@ -26,7 +26,10 @@ def approved_category(url):
 
 def fetch_category(url):
     p = approved_category(url)
-    addresses = socket.getaddrinfo(p.hostname, 443, type=socket.SOCK_STREAM)
+    try:
+        addresses = socket.getaddrinfo(p.hostname, 443, type=socket.SOCK_STREAM)
+    except OSError as exc:
+        raise CollectionError("Category hostname resolution failed.") from exc
     if not addresses or any(not ipaddress.ip_address(a[4][0]).is_global for a in addresses):
         raise CollectionError("Category must resolve exclusively to public addresses.")
     # Pin the validated address while retaining hostname certificate validation.
@@ -44,6 +47,8 @@ def fetch_category(url):
         if len(data) > MAX_BYTES:
             raise CollectionError("Category response exceeds size limit.")
         return decode_category(data, response.headers.get_content_charset())
+    except (OSError, http.client.HTTPException) as exc:
+        raise CollectionError("Category HTTPS request failed.") from exc
     finally:
         conn.close()
 
