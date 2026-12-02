@@ -46,12 +46,15 @@ class CategoryNetworkTests(TestCase):
     @patch.dict('os.environ', {'APPROVED_CATEGORY_URLS': url})
     @patch('socket.getaddrinfo', return_value=[(socket.AF_INET, socket.SOCK_STREAM, 6, '', ('93.184.216.34', 443))])
     @patch('http.client.HTTPSConnection')
-    def test_rate_limited_response_stops_without_retry(self, connection, resolver):
+    @patch('alerts.source_cooldown.defer_request')
+    def test_rate_limited_response_stops_without_retry(self, defer, connection, resolver):
         conn = connection.return_value
         response = conn.getresponse.return_value
         response.status = 429
+        response.headers.get.return_value = '7200'
         with self.assertRaisesRegex(CollectionError, 'rate limit reached'):
             fetch_category(self.url)
+        defer.assert_called_once_with(self.url, '7200')
         conn.request.assert_called_once()
         response.read.assert_not_called()
         conn.close.assert_called_once()
