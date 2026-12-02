@@ -8,7 +8,7 @@ class CategoryURLControlTests(TestCase):
     def test_rejects_allowlisted_non_whitespace_controls(self):
         for char in ('\x00', '\x01', '\x1b', '\x7f'):
             url = 'https://example.com/' + char + 'category'
-            with self.subTest(char=repr(char)), patch.dict('os.environ', {'APPROVED_CATEGORY_URLS': url}):
+            with self.subTest(char=repr(char)), patch('alerts.live_fetch.os.environ', {'APPROVED_CATEGORY_URLS': url}):
                 with self.assertRaises(CollectionError):
                     approved_category(url)
 
