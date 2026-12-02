@@ -31,3 +31,14 @@ class CategoryNetworkTests(TestCase):
         with self.assertRaisesRegex(CollectionError, 'not approved'):
             fetch_category('https://example.com/café')
         resolver.assert_not_called()
+
+    @patch.dict('os.environ', {'APPROVED_CATEGORY_URLS': url})
+    @patch('http.client.HTTPSConnection')
+    @patch('socket.getaddrinfo')
+    def test_multicast_dns_answers_rejected(self, resolver, connection):
+        for family, address in [(socket.AF_INET, '224.0.0.1'), (socket.AF_INET6, 'ff0e::1')]:
+            with self.subTest(address=address):
+                resolver.return_value = [(socket.AF_INET, socket.SOCK_STREAM, 6, '', ('93.184.216.34', 443)), (family, socket.SOCK_STREAM, 6, '', (address, 443))]
+                with self.assertRaisesRegex(CollectionError, 'public addresses'):
+                    fetch_category(self.url)
+                connection.assert_not_called()
