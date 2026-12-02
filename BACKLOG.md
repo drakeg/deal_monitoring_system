@@ -46,3 +46,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - Reject raw ASCII controls and spaces before category URL parsing or cooldown reservation; regression tests submitted. Authorized live verification remains pending.
 
 - Reject raw non-ASCII category URLs before network access; configure percent-encoded paths and ASCII hostnames. Regression coverage submitted; live authorization remains pending.
+
+- Reject multicast DNS answers, including mixed public/multicast results, before HTTPS connection; regression coverage submitted. Live authorization remains pending.
