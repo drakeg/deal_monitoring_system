@@ -54,3 +54,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - Invalid or overflowing cooldown configuration now fails closed before reserving a request; regression coverage submitted. Persistent Retry-After scheduling remains pending.
 
 - Persist valid HTTP 429 Retry-After deadlines across campaigns sharing a retailer host; retain normal cooldown and add regression coverage. CI and live verification pending.
+
+- PR #87 merged; all three main workflows passed. Honor Retry-After on HTTP 503 as well as 429, with mocked response and HTTP-date regression coverage submitted for CI. Live authorization remains pending.
