@@ -42,3 +42,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - Reject raw non-ASCII category URLs before network access; configure percent-encoded paths and ASCII hostnames. Regression coverage submitted; live authorization remains pending.
 
 - Reject multicast DNS answers, including mixed public/multicast results, before HTTPS connection; regression coverage submitted. Live authorization remains pending.
+
+- Explicit HTTP 429 collection error stops the request without retry or body parsing; existing persistent host cooldown remains in force. Regression coverage submitted; retailer-specific Retry-After scheduling and live authorization remain pending.
