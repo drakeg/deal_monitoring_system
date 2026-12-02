@@ -14,9 +14,13 @@ def reserve_request(url):
     # including failed attempts, so retries cannot hammer a retailer.
     host = urlsplit(url).hostname
     key = hashlib.sha256(host.lower().rstrip(".").encode()).hexdigest()
-    interval = max(3600, int(os.environ.get("CATEGORY_COOLDOWN_SECONDS", "3600")))
+    try:
+        interval = max(3600, int(os.environ.get("CATEGORY_COOLDOWN_SECONDS", "3600")))
+        spacing = timedelta(seconds=interval)
+    except (ValueError, OverflowError) as exc:
+        raise SourceCoolingDown("Invalid retailer cooldown configuration; collection disabled.") from exc
     now = timezone.now()
     previous = CategoryRequest.objects.filter(pk=key).first()
-    if previous and now - previous.attempted_at < timedelta(seconds=interval):
+    if previous and now - previous.attempted_at < spacing:
         raise SourceCoolingDown("Retailer cooldown active; retry later.")
     CategoryRequest.objects.update_or_create(pk=key, defaults={"attempted_at": now})
