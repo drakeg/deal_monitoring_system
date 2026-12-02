@@ -45,6 +45,8 @@ def fetch_category(url):
     try:
         conn.request("GET", (p.path or "/") + ("?" + p.query if p.query else ""), headers={"User-Agent": "DealRadar/1.0", "Accept": "text/html", "Accept-Encoding": "identity"})
         response = conn.getresponse()
+        if response.status == 429:
+            raise CollectionError("Retailer rate limit reached; collection stopped.")
         if response.status != 200 or response.headers.get_content_type() != "text/html":
             raise CollectionError("Retailer did not return an accessible HTML page.")
         if response.headers.get("Content-Encoding", "identity").lower() != "identity":
