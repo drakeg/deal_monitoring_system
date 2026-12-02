@@ -52,3 +52,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - Explicit HTTP 429 collection error stops the request without retry or body parsing; existing persistent host cooldown remains in force. Regression coverage submitted; retailer-specific Retry-After scheduling and live authorization remain pending.
 
 - Invalid or overflowing cooldown configuration now fails closed before reserving a request; regression coverage submitted. Persistent Retry-After scheduling remains pending.
+
+- Persist valid HTTP 429 Retry-After deadlines across campaigns sharing a retailer host; retain normal cooldown and add regression coverage. CI and live verification pending.

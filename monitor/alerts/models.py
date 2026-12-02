@@ -54,3 +54,4 @@ class PriceObservation(models.Model):
 class CategoryRequest(models.Model):
     source_key = models.CharField(max_length=64, primary_key=True)
     attempted_at = models.DateTimeField()
+    retry_after = models.DateTimeField(null=True, blank=True)
