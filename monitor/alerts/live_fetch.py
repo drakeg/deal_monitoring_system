@@ -32,7 +32,11 @@ def fetch_category(url):
         addresses = socket.getaddrinfo(p.hostname, 443, type=socket.SOCK_STREAM)
     except OSError as exc:
         raise CollectionError("Category hostname resolution failed.") from exc
-    if not addresses or any(not ipaddress.ip_address(a[4][0]).is_global for a in addresses):
+    if not addresses or any(
+        not ipaddress.ip_address(a[4][0]).is_global
+        or ipaddress.ip_address(a[4][0]).is_multicast
+        for a in addresses
+    ):
         raise CollectionError("Category must resolve exclusively to public addresses.")
     # Pin the validated address while retaining hostname certificate validation.
     address = addresses[0][4][0]
