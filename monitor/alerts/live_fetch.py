@@ -13,7 +13,7 @@ class CollectionError(ValueError):
 
 def approved_category(url):
     # Exact URLs are provisioned by the deployment operator, not web users.
-    if any(ord(char) <= 32 or ord(char) == 127 for char in url):
+    if any(ord(char) <= 32 or ord(char) >= 127 for char in url):
         raise CollectionError("Category URL is not approved.")
     approved = os.environ.get("APPROVED_CATEGORY_URLS", "").split()
     try:

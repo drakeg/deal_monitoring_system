@@ -44,3 +44,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - Normalize DNS and HTTPS transport failures to collection errors, with mocked regression coverage; CI and authorized live verification pending.
 
 - Reject raw ASCII controls and spaces before category URL parsing or cooldown reservation; regression tests submitted. Authorized live verification remains pending.
+
+- Reject raw non-ASCII category URLs before network access; configure percent-encoded paths and ASCII hostnames. Regression coverage submitted; live authorization remains pending.
