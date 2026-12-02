@@ -16,3 +16,10 @@ class SourceCooldownTests(TestCase):
         CategoryRequest.objects.update(attempted_at=timezone.now()-timedelta(hours=3))
         reserve_request("https://example.com/fitness")
         self.assertEqual(CategoryRequest.objects.count(), 2)
+
+    def test_invalid_cooldown_fails_closed(self):
+        for value in ("", "invalid", "1" + "0" * 30):
+            with self.subTest(value=value), patch.dict("os.environ", {"CATEGORY_COOLDOWN_SECONDS": value}):
+                with self.assertRaisesRegex(SourceCoolingDown, "configuration"):
+                    reserve_request("https://example.com/camping")
+                self.assertFalse(CategoryRequest.objects.exists())
