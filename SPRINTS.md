@@ -36,3 +36,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - Reject unsupported retailer response character encodings as collection errors; regression coverage submitted for CI. Live authorization verification remains pending.
 
 - Normalize DNS and HTTPS transport failures to collection errors, with mocked regression coverage; CI and authorized live verification pending.
+
+- Reject raw ASCII controls and spaces before category URL parsing or cooldown reservation; regression tests submitted. Authorized live verification remains pending.
