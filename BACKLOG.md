@@ -58,3 +58,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - PR #87 merged; all three main workflows passed. Honor Retry-After on HTTP 503 as well as 429, with mocked response and HTTP-date regression coverage submitted for CI. Live authorization remains pending.
 
 - PR #90 merged; all three main workflows passed. Normalize HTTP Retry-After optional whitespace before parsing so valid padded delta-seconds retain retailer-requested spacing; regression coverage submitted. Live authorization remains pending.
+
+- PR #91 merged; all three main workflows passed. Valid but unrepresentable Retry-After delta-seconds now fail closed with a persistent maximum-horizon deadline; regression coverage submitted. Live authorization remains pending.

@@ -40,7 +40,11 @@ def defer_request(url, header):
     now = timezone.now()
     try:
         if header.isascii() and header.isdecimal():
-            deadline = now + timedelta(seconds=int(header))
+            try:
+                deadline = now + timedelta(seconds=int(header))
+            except (ValueError, OverflowError):
+                # A valid but unrepresentable delay must not permit early retries.
+                deadline = now.replace(year=9999, month=12, day=31, hour=0, minute=0, second=0, microsecond=0)
         else:
             deadline = parsedate_to_datetime(header)
             if deadline.tzinfo is None:

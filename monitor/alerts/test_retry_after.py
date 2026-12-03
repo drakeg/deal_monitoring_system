@@ -49,3 +49,12 @@ class RetryAfterTests(TestCase):
         reserve_request(url)
         defer_request(url, ' \t7200\t ')
         self.assertGreater(CategoryRequest.objects.get().retry_after, timezone.now() + timedelta(hours=1))
+
+    def test_unrepresentable_delta_fails_closed(self):
+        url = 'https://example.com/a'
+        reserve_request(url)
+        defer_request(url, '9' * 100)
+        CategoryRequest.objects.update(attempted_at=timezone.now()-timedelta(hours=2))
+        with self.assertRaises(SourceCoolingDown):
+            reserve_request(url)
+        self.assertEqual(CategoryRequest.objects.get().retry_after.year, 9999)
