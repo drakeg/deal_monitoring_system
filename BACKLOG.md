@@ -60,3 +60,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - PR #90 merged; all three main workflows passed. Normalize HTTP Retry-After optional whitespace before parsing so valid padded delta-seconds retain retailer-requested spacing; regression coverage submitted. Live authorization remains pending.
 
 - PR #91 merged; all three main workflows passed. Valid but unrepresentable Retry-After delta-seconds now fail closed with a persistent maximum-horizon deadline; regression coverage submitted. Live authorization remains pending.
+
+- PR #92 merged; all three main workflows passed. Normalize Retry-After dates to UTC before persistence and fail closed on timezone conversion overflow; regression coverage submitted. Live authorization remains pending.
