@@ -58,3 +58,12 @@ class RetryAfterTests(TestCase):
         with self.assertRaises(SourceCoolingDown):
             reserve_request(url)
         self.assertEqual(CategoryRequest.objects.get().retry_after.year, 9999)
+
+    def test_http_date_offset_overflow_fails_closed(self):
+        url = 'https://example.com/a'
+        reserve_request(url)
+        defer_request(url, 'Fri, 31 Dec 9999 23:59:59 -0100')
+        self.assertEqual(CategoryRequest.objects.get().retry_after.year, 9999)
+        CategoryRequest.objects.update(attempted_at=timezone.now()-timedelta(hours=2))
+        with self.assertRaises(SourceCoolingDown):
+            reserve_request(url)
