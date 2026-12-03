@@ -51,6 +51,12 @@ def defer_request(url, header):
                 deadline = deadline.replace(tzinfo=utc.utc)
     except (ValueError, TypeError, OverflowError):
         return
+    # Normalize before comparison and persistence; extreme timezone offsets
+    # can otherwise overflow when the database converts to UTC.
+    try:
+        deadline = deadline.astimezone(utc.utc)
+    except OverflowError:
+        deadline = now.replace(year=9999, month=12, day=31, hour=0, minute=0, second=0, microsecond=0)
     if deadline > now:
         CategoryRequest.objects.filter(pk=source_key(url), retry_after__isnull=True).update(retry_after=deadline)
         CategoryRequest.objects.filter(pk=source_key(url), retry_after__lt=deadline).update(retry_after=deadline)
