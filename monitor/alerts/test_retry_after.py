@@ -67,3 +67,12 @@ class RetryAfterTests(TestCase):
         CategoryRequest.objects.update(attempted_at=timezone.now()-timedelta(hours=2))
         with self.assertRaises(SourceCoolingDown):
             reserve_request(url)
+
+    def test_long_zero_padded_delay_remains_representable(self):
+        url = 'https://example.com/a'
+        reserve_request(url)
+        before = timezone.now()
+        defer_request(url, '0' * 5000 + '7200')
+        deadline = CategoryRequest.objects.get().retry_after
+        self.assertGreaterEqual(deadline, before + timedelta(hours=2))
+        self.assertLessEqual(deadline, timezone.now() + timedelta(hours=2))
