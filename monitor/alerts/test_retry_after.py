@@ -27,7 +27,7 @@ class RetryAfterTests(TestCase):
         url = "https://example.com/a"
         reserve_request(url)
         response = MagicMock(status=503)
-        response.headers.get.return_value = "7200"
+        response.headers.get_all.return_value = ["7200", "3600"]
         with patch.dict("os.environ", {"APPROVED_CATEGORY_URLS": url}), patch("alerts.live_fetch.socket.getaddrinfo", return_value=[(0, 0, 0, "", ("8.8.8.8", 443))]), patch("alerts.live_fetch.http.client.HTTPSConnection") as connection:
             connection.return_value.getresponse.return_value = response
             with self.assertRaisesRegex(CollectionError, "temporarily unavailable"):
