@@ -34,6 +34,9 @@ def reserve_request(url):
 def defer_request(url, header):
     if not header:
         return
+    header = header.strip(' \t')
+    if not header:
+        return
     now = timezone.now()
     try:
         if header.isascii() and header.isdecimal():

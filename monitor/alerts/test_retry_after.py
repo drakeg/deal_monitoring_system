@@ -43,3 +43,9 @@ class RetryAfterTests(TestCase):
         defer_request(url, format_datetime(deadline, usegmt=True))
         defer_request(url, "7200")
         self.assertEqual(CategoryRequest.objects.get().retry_after, deadline)
+
+    def test_padded_delta_seconds(self):
+        url = 'https://example.com/a'
+        reserve_request(url)
+        defer_request(url, ' \t7200\t ')
+        self.assertGreater(CategoryRequest.objects.get().retry_after, timezone.now() + timedelta(hours=1))
