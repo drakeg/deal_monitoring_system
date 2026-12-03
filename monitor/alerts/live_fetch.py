@@ -47,7 +47,8 @@ def fetch_category(url):
         response = conn.getresponse()
         if response.status in (429, 503):
             from .source_cooldown import defer_request
-            defer_request(url, response.headers.get("Retry-After"))
+            for retry_after in response.headers.get_all("Retry-After", []):
+                defer_request(url, retry_after)
             if response.status == 429:
                 raise CollectionError("Retailer rate limit reached; collection stopped.")
             raise CollectionError("Retailer temporarily unavailable; collection stopped.")

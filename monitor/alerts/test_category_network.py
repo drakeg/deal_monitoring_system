@@ -51,9 +51,10 @@ class CategoryNetworkTests(TestCase):
         conn = connection.return_value
         response = conn.getresponse.return_value
         response.status = 429
-        response.headers.get.return_value = '7200'
+        response.headers.get_all.return_value = ['7200']
         with self.assertRaisesRegex(CollectionError, 'rate limit reached'):
             fetch_category(self.url)
+        response.headers.get_all.assert_called_once_with('Retry-After', [])
         defer.assert_called_once_with(self.url, '7200')
         conn.request.assert_called_once()
         response.read.assert_not_called()
