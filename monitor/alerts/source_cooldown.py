@@ -41,7 +41,7 @@ def defer_request(url, header):
     try:
         if header.isascii() and header.isdecimal():
             try:
-                deadline = now + timedelta(seconds=int(header))
+                deadline = now + timedelta(seconds=int(header.lstrip('0') or '0'))
             except (ValueError, OverflowError):
                 # A valid but unrepresentable delay must not permit early retries.
                 deadline = now.replace(year=9999, month=12, day=31, hour=0, minute=0, second=0, microsecond=0)
