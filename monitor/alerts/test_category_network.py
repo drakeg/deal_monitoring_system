@@ -59,3 +59,11 @@ class CategoryNetworkTests(TestCase):
         conn.request.assert_called_once()
         response.read.assert_not_called()
         conn.close.assert_called_once()
+
+    @patch('socket.getaddrinfo')
+    def test_empty_url_credentials_rejected_before_network(self, resolver):
+        for url in ('https://@example.com/items', 'https://:@example.com/items'):
+            with self.subTest(url=url), patch.dict('os.environ', {'APPROVED_CATEGORY_URLS': url}):
+                with self.assertRaisesRegex(CollectionError, 'not approved'):
+                    fetch_category(url)
+        resolver.assert_not_called()

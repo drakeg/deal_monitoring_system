@@ -22,7 +22,7 @@ def approved_category(url):
     except ValueError as exc:
         raise CollectionError("Category URL is not approved.") from exc
     if (url not in approved or p.scheme != "https" or not p.hostname
-            or p.username or p.password or p.fragment or port not in (None, 443)):
+            or p.username is not None or p.password is not None or p.fragment or port not in (None, 443)):
         raise CollectionError("Category URL is not approved.")
     return p
 
