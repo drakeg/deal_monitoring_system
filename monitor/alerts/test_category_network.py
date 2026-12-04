@@ -67,3 +67,11 @@ class CategoryNetworkTests(TestCase):
                 with self.assertRaisesRegex(CollectionError, 'not approved'):
                     fetch_category(url)
         resolver.assert_not_called()
+
+    @patch('socket.getaddrinfo')
+    def test_fragment_delimiter_rejected_before_network(self, resolver):
+        for url in ('https://example.com/items#', 'https://example.com/items#section'):
+            with self.subTest(url=url), patch.dict('os.environ', {'APPROVED_CATEGORY_URLS': url}):
+                with self.assertRaisesRegex(CollectionError, 'not approved'):
+                    fetch_category(url)
+        resolver.assert_not_called()
