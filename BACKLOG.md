@@ -68,3 +68,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - PR #94 merged; all three main workflows passed. Honor every Retry-After header on throttled responses, preserving the longest valid deadline; regression coverage submitted. Live authorization remains pending.
 
 - Reject empty URL userinfo in operator-approved category URLs before DNS resolution; regression coverage added. Live authorization remains pending.
+
+- Reject raw fragment delimiters, including empty fragments, in approved category URLs before network access; regression coverage added. Live authorization remains pending.
