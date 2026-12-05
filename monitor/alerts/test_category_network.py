@@ -75,3 +75,14 @@ class CategoryNetworkTests(TestCase):
                 with self.assertRaisesRegex(CollectionError, 'not approved'):
                     fetch_category(url)
         resolver.assert_not_called()
+
+    @patch.dict('os.environ', {'APPROVED_CATEGORY_URLS': url + '?'})
+    @patch('socket.getaddrinfo', return_value=[(socket.AF_INET, socket.SOCK_STREAM, 6, '', ('93.184.216.34', 443))])
+    @patch('http.client.HTTPSConnection')
+    def test_empty_query_preserved_in_request(self, connection, resolver):
+        conn = connection.return_value
+        conn.getresponse.return_value.status = 404
+        with self.assertRaisesRegex(CollectionError, 'accessible HTML'):
+            fetch_category(self.url + '?')
+        self.assertEqual(conn.request.call_args.args[:2], ('GET', '/items?'))
+        conn.close.assert_called_once()
