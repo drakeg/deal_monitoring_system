@@ -86,3 +86,11 @@ class CategoryNetworkTests(TestCase):
             fetch_category(self.url + '?')
         self.assertEqual(conn.request.call_args.args[:2], ('GET', '/items?'))
         conn.close.assert_called_once()
+
+    @patch('socket.getaddrinfo')
+    def test_double_slash_path_rejected_before_network(self, resolver):
+        url = 'https://example.com//items'
+        with patch.dict('os.environ', {'APPROVED_CATEGORY_URLS': url}):
+            with self.assertRaisesRegex(CollectionError, 'not approved'):
+                fetch_category(url)
+        resolver.assert_not_called()
