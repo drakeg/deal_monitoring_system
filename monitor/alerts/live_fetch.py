@@ -43,7 +43,7 @@ def fetch_category(url):
     conn = http.client.HTTPSConnection(p.hostname, timeout=10, context=ssl.create_default_context())
     conn._create_connection = lambda unused, timeout, source_address=None: socket.create_connection((address, 443), timeout, source_address)
     try:
-        conn.request("GET", (p.path or "/") + ("?" + p.query if p.query else ""), headers={"User-Agent": "DealRadar/1.0", "Accept": "text/html", "Accept-Encoding": "identity"})
+        conn.request("GET", (p.path or "/") + ("?" + p.query if "?" in url else ""), headers={"User-Agent": "DealRadar/1.0", "Accept": "text/html", "Accept-Encoding": "identity"})
         response = conn.getresponse()
         if response.status in (429, 503):
             from .source_cooldown import defer_request
