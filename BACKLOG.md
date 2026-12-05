@@ -72,3 +72,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - Reject raw fragment delimiters, including empty fragments, in approved category URLs before network access; regression coverage added. Live authorization remains pending.
 
 - Preserve explicit empty query delimiters in approved category request targets so the transmitted URL matches operator authorization; mocked regression coverage submitted. Live authorization remains pending.
+
+- Reject ambiguous double-slash category paths before network access because Python HTTP clients may normalize the request target; regression coverage submitted. Live authorization remains pending.
