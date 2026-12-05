@@ -64,3 +64,5 @@ Successful authorized live imports save the campaign URL and selectors. Run `pyt
 - Reject empty URL userinfo in operator-approved category URLs before DNS resolution; regression coverage added. Live authorization remains pending.
 
 - Reject raw fragment delimiters, including empty fragments, in approved category URLs before network access; regression coverage added. Live authorization remains pending.
+
+- Preserve explicit empty query delimiters in approved category request targets so the transmitted URL matches operator authorization; mocked regression coverage submitted. Live authorization remains pending.
