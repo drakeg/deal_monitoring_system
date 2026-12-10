@@ -1,0 +1,5 @@
+{% extends "workspace.html" %}{% block workspace %}
+<section class="hero"><div><div class="eyebrow">Configuration</div><h1>Your retailers</h1><p>Organize the websites you want to monitor. Saving a retailer does not authorize network collection or start a scan.</p></div></section>
+<div class="workspace"><section class="panel"><h2>Retailer directory</h2>{% for retailer in retailers %}<article class="alert"><h3>{{ retailer.name }}</h3><p>{{ retailer.website }}</p><p>{% if retailer.enabled %}Enabled{% else %}Disabled{% endif %}</p><a href="{% url 'edit_retailer' retailer.pk %}">Edit retailer</a></article>{% empty %}<p>Add your first retailer to get started.</p>{% endfor %}</section>
+<section class="panel"><h2>{% if editing %}Edit retailer{% else %}Add retailer{% endif %}</h2><form class="form" method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Save retailer</button></form>{% if editing %}<a href="{% url 'retailers' %}">Cancel</a>{% endif %}</section></div>
+{% endblock %}
