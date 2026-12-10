@@ -11,3 +11,5 @@
 - Keep `README.md`, `SPRINTS.md`, `BACKLOG.md`, `CONTRIBUTING.md`, and `RELEASES.md` aligned with implemented behavior, and keep badges evidence-based.
 - Keep local Docker Compose persistent database volumes intact; never automatically delete production data.
 - When adding pages, inherit the shared Deal Radar workspace template and preserve accessible navigation and consistent styling.
+
+- Build a commercial self-service platform: customers configure retailers, sources and monitors themselves. Prioritize end-to-end customer workflows; retailer-specific presets are optional. Preserve network authorization and tenant isolation.

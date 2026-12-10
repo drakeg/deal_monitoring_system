@@ -1,5 +1,14 @@
 # Backlog
 
+## Current product priorities (supersede historical notes below)
+- P0: Customer-owned retailer directory (submitted), then reusable source configuration and campaign linkage.
+- P0: Authorized source setup and preview in the UI, preserving operator network policy and SSRF protections.
+- P0: Product/category/keyword/event monitors, scheduling, ranked results and notifications.
+- P0: Secure onboarding and deployable customer pilot. No developer-specific retailer integration required.
+- P2: Optional retailer templates. Commercial hypothesis: managed hosting and support; demand unvalidated.
+
+## Historical implementation notes
+
 - P0: Secure first-run administrator setup and login.
 - P0: Campaign management with retailer, category, event, dates and minimum discount.
 - P0: Verify authorized retailer data sources; fixture tests do not establish live access.
