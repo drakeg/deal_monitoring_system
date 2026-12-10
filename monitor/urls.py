@@ -17,3 +17,6 @@ urlpatterns += [path("campaigns/<int:pk>/import/", category_import, name="catego
 
 from alerts.history import history
 urlpatterns += [path("deals/<int:pk>/history/", history, name="deal_history")]
+
+from alerts.retailers import retailers
+urlpatterns += [path("retailers/", retailers, name="retailers"), path("retailers/<int:pk>/edit/", retailers, name="edit_retailer")]
