@@ -1,4 +1,8 @@
-# Rapid holiday delivery
+# Self-service Deal Radar
+
+Current sprint: customer retailer directory, owner isolation, create/edit/disable and navigation. Acceptance: two users cannot access each other's records. Next: connect reusable sources to campaigns and provide safe configuration preview. No live network authorization is granted by directory entries. Prioritize customer workflows over further minor cooldown refinements.
+
+## Historical holiday delivery
 
 1. Campaign CRUD and owner isolation (current).
 2. Authorized retailer feeds and fixture-backed discovery.
