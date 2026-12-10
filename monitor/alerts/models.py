@@ -55,3 +55,9 @@ class CategoryRequest(models.Model):
     source_key = models.CharField(max_length=64, primary_key=True)
     attempted_at = models.DateTimeField()
     retry_after = models.DateTimeField(null=True, blank=True)
+
+class Retailer(models.Model):
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    name = models.CharField(max_length=100)
+    website = models.URLField(max_length=2000)
+    enabled = models.BooleanField(default=True)
