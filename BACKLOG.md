@@ -1,5 +1,7 @@
 # Backlog
 
+- Submitted: persistent optional campaign retailer relationship; preserve legacy campaign names and history. Next: source configuration and preview; retailer disable does not yet stop existing scans.
+
 - Current increment: select an enabled, customer-owned saved retailer when creating a campaign; preserve manual retailer names and existing campaigns. Selection copies the name, not a persistent relationship or network authorization. Regression coverage submitted; next: reusable source linkage and preview.
 
 ## Current product priorities (supersede historical notes below)
