@@ -35,9 +35,10 @@ def campaigns(request):
     if request.method == "POST" and form.is_valid():
         campaign = form.save(commit=False)
         campaign.owner = request.user
+        campaign.saved_retailer = form.cleaned_data.get("saved_retailer")
         campaign.save()
         return redirect("campaigns")
-    return render(request, "campaigns.html", {"form": form, "campaigns": Campaign.objects.filter(owner=request.user).order_by("-id")})
+    return render(request, "campaigns.html", {"form": form, "campaigns": Campaign.objects.filter(owner=request.user).select_related("saved_retailer").order_by("-id")})
 
 @login_required
 @require_POST

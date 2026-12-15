@@ -19,6 +19,14 @@ class Campaign(models.Model):
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     name = models.CharField(max_length=200)
     retailer = models.CharField(max_length=100)
+    saved_retailer = models.ForeignKey("Retailer", null=True, blank=True, on_delete=models.SET_NULL)
+
+    @property
+    def retailer_name(self):
+        if self.saved_retailer_id and self.saved_retailer.owner_id == self.owner_id:
+            return self.saved_retailer.name
+        return self.retailer
+
     category = models.CharField(max_length=100)
     event = models.CharField(max_length=100)
     minimum_discount = models.PositiveSmallIntegerField(default=30, validators=[MaxValueValidator(100)])
