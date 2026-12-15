@@ -1,5 +1,7 @@
 # Self-service Deal Radar
 
+- Current increment: select an enabled, customer-owned saved retailer when creating a campaign; preserve manual retailer names and existing campaigns. Selection copies the name, not a persistent relationship or network authorization. Regression coverage submitted; next: reusable source linkage and preview.
+
 Current sprint: customer retailer directory, owner isolation, create/edit/disable and navigation. Acceptance: two users cannot access each other's records. Next: connect reusable sources to campaigns and provide safe configuration preview. No live network authorization is granted by directory entries. Prioritize customer workflows over further minor cooldown refinements.
 
 ## Historical holiday delivery

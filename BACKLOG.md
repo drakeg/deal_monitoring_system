@@ -1,5 +1,7 @@
 # Backlog
 
+- Current increment: select an enabled, customer-owned saved retailer when creating a campaign; preserve manual retailer names and existing campaigns. Selection copies the name, not a persistent relationship or network authorization. Regression coverage submitted; next: reusable source linkage and preview.
+
 ## Current product priorities (supersede historical notes below)
 - P0: Customer-owned retailer directory (submitted), then reusable source configuration and campaign linkage.
 - P0: Authorized source setup and preview in the UI, preserving operator network policy and SSRF protections.
